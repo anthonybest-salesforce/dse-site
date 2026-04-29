@@ -20,19 +20,16 @@
   --sqs-mobile-site-gutter: 6vw;
 }
 
-/* ── 2. SECTION BORDER / CLIP-PATH FIX ────────────────────────────────────────
- * Each section's background image lives inside .section-border which carries an
- * inline clip-path: url(#section-divider-XXX). The SVG clipPath paths start as
- * d="M0,0" (zero area) because Squarespace JS normally calculates and fills them.
- * Without that JS the clip-path hides the entire background. This override
- * removes the clip so backgrounds are always visible as rectangles.
+/* ── 2. SECTION BORDER POSITIONING ────────────────────────────────────────────
+ * Ensure .section-border fills its parent so background images are visible.
+ * The SVG clip-path wave paths are pre-populated in the HTML (from OLDHTML),
+ * so we allow them to apply normally.
  */
 .section-border {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  clip-path: none !important;
 }
 
 /* ── 3. IMAGE VISIBILITY ──────────────────────────────────────────────────────
