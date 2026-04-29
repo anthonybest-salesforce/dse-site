@@ -392,8 +392,14 @@ li { margin-bottom: 0.4em; }
 .content-width--wide    .content { max-width: 1500px; }
 .content-width--inset   .content { max-width: 1200px; }
 
-/* Section dividers */
-.section-border { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; }
+/* Section dividers — must fill full section so background image is visible */
+.section-border {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
 
 /* =============================================
    8. FLUID ENGINE GRID
@@ -640,7 +646,38 @@ li { margin-bottom: 0.4em; }
 #floatingCart { display: none !important; }
 
 /* =============================================
-   14. SCROLL & ANIMATION PLACEHOLDER
+   14. IMAGE VISIBILITY OVERRIDES
+   ============================================= */
+
+/*
+ * Squarespace's JS sets opacity:0 on images via JavaScript and fades them in
+ * via CSS transitions defined in the (now missing) static.css.
+ * Override to always show images regardless of JS state.
+ */
+img[data-load="false"],
+img[data-loader="sqs"],
+img[data-image],
+img[data-src] {
+  opacity: 1 !important;
+}
+
+/* Image component CSS variables used by inline styles */
+.sqs-block-image img,
+.image-block-outer-wrapper img,
+.section-background img {
+  --image-component-object-fit: cover;
+  --image-component-focal-point: 50% 50%;
+  object-fit: var(--image-component-object-fit, cover);
+  object-position: var(--image-component-focal-point, 50% 50%);
+}
+
+/* Portrait / circular image masks */
+.image-inset {
+  border-radius: inherit;
+}
+
+/* =============================================
+   15. SCROLL & ANIMATION PLACEHOLDER
    ============================================= */
 /* Squarespace global animations (fade-in) — provide a static fallback
    so content is always visible even without the JS animation engine */
@@ -651,7 +688,7 @@ li { margin-bottom: 0.4em; }
 }
 
 /* =============================================
-   15. RESPONSIVE
+   16. RESPONSIVE
    ============================================= */
 @media (max-width: 799px) {
   .content-wrapper {
