@@ -11,16 +11,13 @@
  */
 
 /* ── 2. SECTION BORDER POSITIONING ────────────────────────────────────────────
- * Ensure .section-border fills its parent so background images are visible.
- * The SVG clip-path wave paths are pre-populated in the HTML (from OLDHTML),
- * so we allow them to apply normally.
+ * site.css handles .section-border with:
+ *   top: calc(-1 * var(--previous-section-divider-offset, 0px))
+ * That negative top is what bleeds each section's background UP into the wave
+ * shape of the divider above it, creating the colored wave fill effect.
+ * Do NOT override .section-border here — it would reset top to 0 and break
+ * the wave color fills.
  */
-.section-border {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
 
 /* ── 3. IMAGE VISIBILITY ──────────────────────────────────────────────────────
  * Squarespace's image loader (data-loader="sqs") starts images at opacity:0
