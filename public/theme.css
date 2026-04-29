@@ -5,20 +5,10 @@
  */
 
 /* ── 1. CSS VARIABLES ──────────────────────────────────────────────────────────
- * site.css consumes these via hsla(var(--X-hsl), alpha) and var(--header*).
- * Define them here as a safety net in case the inline tweakJSON styles haven't
- * been parsed yet.
+ * site.css already defines all palette variables correctly (--darkAccent-hsl,
+ * --accent-hsl, etc.) sourced from the real Squarespace build. Do not override
+ * them here — overriding would change section background colors.
  */
-:root {
-  --black-hsl: 0, 0%, 5%;
-  --white-hsl: 0, 0%, 96%;
-  --darkAccent-hsl: 220, 15%, 12%;
-  --lightAccent-hsl: 40, 25%, 88%;
-  --accent-hsl: 34, 65%, 55%;
-  --sqs-site-max-width: 1500px;
-  --sqs-site-gutter: 2vw;
-  --sqs-mobile-site-gutter: 6vw;
-}
 
 /* ── 2. SECTION BORDER POSITIONING ────────────────────────────────────────────
  * Ensure .section-border fills its parent so background images are visible.
