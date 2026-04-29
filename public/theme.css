@@ -10,14 +10,32 @@
  * them here — overriding would change section background colors.
  */
 
-/* ── 2. SECTION BORDER POSITIONING ────────────────────────────────────────────
- * site.css handles .section-border with:
- *   top: calc(-1 * var(--previous-section-divider-offset, 0px))
- * That negative top is what bleeds each section's background UP into the wave
- * shape of the divider above it, creating the colored wave fill effect.
- * Do NOT override .section-border here — it would reset top to 0 and break
- * the wave color fills.
+/* ── 2. SECTION BORDER / WAVE FILL Z-INDEX FIX ────────────────────────────────
+ * site.css sets z-index: 33 on sections with dividers (has-section-divider).
+ * Their section-border is clipped with a wave shape at the bottom.
+ * The NEXT section must extend its section-border upward (negative top via
+ * --previous-section-divider-offset) to fill those wave gaps with color.
+ *
+ * Problem: if the next section has no z-index, it's below the z-index:33
+ * stacking context of the divider section, making its extended border invisible
+ * even inside the wave clip gap — showing white instead of the section color.
+ *
+ * The Squarespace JS (SectionDivider controller) normally elevates the next
+ * section's z-index dynamically, but that doesn't run in a static deploy.
+ *
+ * Fix: give any section that immediately follows a has-section-divider section
+ * z-index: 34, so it appears ABOVE the divider section (33) and its
+ * section-border fill is visible in the wave gap.
+ *
+ * Note: sections that are ALSO has-section-divider themselves have their own
+ * inline <style> z-index: var(--z-index) = 33, which comes later in document
+ * order and overrides this rule at the same specificity — so they stay at 33.
+ * Only truly "next" non-divider sections (like the bright/orange section after
+ * Journey) end up at 34, which is exactly what we need.
  */
+.has-section-divider + .page-section {
+  z-index: 34;
+}
 
 /* ── 3. IMAGE VISIBILITY ──────────────────────────────────────────────────────
  * Squarespace's image loader (data-loader="sqs") starts images at opacity:0
