@@ -1,0 +1,674 @@
+/*
+ * DSE Site — Theme CSS
+ * Replaces broken static1.squarespace.com site.css + static.css
+ * Covers: CSS variables, color palette, typography, section themes,
+ *         header/nav, layout, and content block styles.
+ */
+
+/* =============================================
+   1. RESET & BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0d0d0d;
+  color: #f0f0f0;
+  font-family: 'salesforce-sans-k7f6rn', 'Raleway', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: 0.8; }
+
+/* =============================================
+   2. CSS CUSTOM VARIABLES
+   ============================================= */
+:root {
+  /* Squarespace layout variables used by inline grid styles */
+  --sqs-site-max-width: 1500px;
+  --sqs-site-gutter: 2vw;
+  --sqs-mobile-site-gutter: 6vw;
+
+  /* Color palette — HSL fragments consumed by hsla(var(--X-hsl), alpha) */
+  --black-hsl: 0, 0%, 5%;
+  --white-hsl: 0, 0%, 96%;
+  --darkAccent-hsl: 220, 15%, 12%;
+  --lightAccent-hsl: 40, 25%, 88%;
+  --accent-hsl: 34, 65%, 55%;
+
+  /* Named shortcuts */
+  --color-black: hsla(var(--black-hsl), 1);
+  --color-white: hsla(var(--white-hsl), 1);
+  --color-gold:  #c8a96e;
+  --color-blue:  #0176d3;
+
+  /* Header inline-style variables */
+  --headerBorderColor: hsla(var(--black-hsl), 1);
+  --solidHeaderBackgroundColor: hsla(var(--white-hsl), 0.95);
+  --solidHeaderNavigationColor: hsla(var(--black-hsl), 1);
+  --gradientHeaderBackgroundColor: hsla(var(--white-hsl), 0.9);
+  --gradientHeaderNavigationColor: hsla(var(--black-hsl), 1);
+
+  /* Typography */
+  --font-heading: 'avant-garde-for-salesforce-w05-kmzf87', 'Space Grotesk', sans-serif;
+  --font-body:    'salesforce-sans-k7f6rn', 'Raleway', sans-serif;
+}
+
+/* =============================================
+   3. SECTION THEME COLOUR PALETTES
+   ============================================= */
+
+/* — dark — */
+[data-section-theme="dark"], .dark,
+section.page-section.dark {
+  --background-color: #0a0a0a;
+  --text-color: #f0f0f0;
+  --heading-color: #ffffff;
+  --link-color: rgba(240,240,240,0.85);
+  --border-color: rgba(255,255,255,0.15);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* — light-bold — */
+[data-section-theme="light-bold"], .light-bold,
+section.page-section.light-bold {
+  --background-color: #f5f5f5;
+  --text-color: #111111;
+  --heading-color: #0d0d0d;
+  --link-color: #222222;
+  --border-color: rgba(0,0,0,0.12);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* — bright — accent colour (#0176D3 Salesforce blue) */
+[data-section-theme="bright"], .bright,
+section.page-section.bright {
+  --background-color: #0176d3;
+  --text-color: #ffffff;
+  --heading-color: #ffffff;
+  --link-color: rgba(255,255,255,0.9);
+  --border-color: rgba(255,255,255,0.25);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* — default / empty theme — (inherit dark site base) */
+[data-section-theme=""],
+section.page-section:not([data-section-theme]) {
+  --background-color: #0d0d0d;
+  --text-color: #f0f0f0;
+  --heading-color: #ffffff;
+  --link-color: rgba(240,240,240,0.85);
+  --border-color: rgba(255,255,255,0.12);
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* =============================================
+   4. TYPOGRAPHY
+   ============================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.75em;
+  color: var(--heading-color, inherit);
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 3rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 2.2rem); }
+h4 { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+h5 { font-size: 1.1rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin: 0 0 1.2em;
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+
+blockquote {
+  margin: 2em 0;
+  padding: 1.5em 2em;
+  border-left: 4px solid var(--color-gold);
+  background: rgba(200,169,110,0.08);
+  font-style: italic;
+  font-size: 1.05rem;
+  border-radius: 0 6px 6px 0;
+}
+
+strong { font-weight: 700; }
+em     { font-style: italic; }
+
+ul, ol {
+  padding-left: 1.5em;
+  margin: 0 0 1.2em;
+}
+li { margin-bottom: 0.4em; }
+
+/* Squarespace text-size helpers */
+.sqsrte-small  { font-size: 0.88rem; }
+.sqsrte-large  { font-size: 1.15rem; }
+
+/* =============================================
+   5. GLOBAL LAYOUT
+   ============================================= */
+.site-wrapper {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.floating-cart { display: none !important; }
+
+/* =============================================
+   6. HEADER & NAVIGATION
+   ============================================= */
+#header, .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-background {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+/* Scrolled / solid state */
+.header--scroll-up .header-background,
+.header--solid .header-background {
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2vw;
+  height: 80px;
+  max-width: var(--sqs-site-max-width);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo */
+.header-title-logo img {
+  height: 73px;
+  width: auto;
+  max-width: 280px;
+  object-fit: contain;
+}
+
+.header-title-nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Desktop nav */
+.header-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: nowrap;
+}
+
+.header-nav-item a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.header-nav-item a:hover,
+.header-nav-item--active a {
+  border-bottom-color: var(--color-gold);
+  opacity: 1;
+}
+
+/* Drop shadow */
+.header-dropshadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Mobile nav header */
+.header-display-mobile { display: none; }
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  background-color: #ffffff;
+}
+
+/* Mobile menu overlay */
+.header-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.97);
+  z-index: 999;
+  padding: 100px 2rem 2rem;
+  overflow-y: auto;
+}
+.header-menu.is-open { display: flex; flex-direction: column; }
+
+.header-menu-nav-list { list-style: none; padding: 0; margin: 0; }
+.header-menu-nav-item a {
+  display: block;
+  padding: 1rem 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+@media (max-width: 799px) {
+  .header-display-desktop { display: none; }
+  .header-display-mobile  { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 1rem; height: 60px; }
+  .header-inner { padding: 0; height: 60px; }
+  .header-title-logo img { height: 40px; }
+  #siteWrapper { padding-top: 60px; }
+}
+
+@media (min-width: 800px) {
+  .header-display-mobile { display: none; }
+  .header-display-desktop { display: flex; align-items: center; width: 100%; }
+  #siteWrapper { padding-top: 80px; }
+}
+
+/* First hero section — no top padding since header is transparent overlay */
+.page-section:first-of-type {
+  margin-top: -80px;
+}
+
+@media (max-width: 799px) {
+  .page-section:first-of-type { margin-top: -60px; }
+}
+
+/* =============================================
+   7. PAGE SECTIONS
+   ============================================= */
+.page-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Section heights */
+.section-height--medium  { min-height: 60vh; }
+.section-height--large   { min-height: 80vh; }
+.section-height--custom  { /* controlled by inline padding-top/bottom */ }
+.section-height--small   { min-height: 30vh; }
+.section-height--auto    { min-height: 0; }
+
+/* Section background image */
+.section-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.section-background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.section-background-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+/* Content wrapper sits above background */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  padding: 80px var(--sqs-site-gutter, 2vw);
+}
+
+@media (max-width: 799px) {
+  .content-wrapper { padding: 60px var(--sqs-mobile-site-gutter, 6vw); }
+}
+
+.content {
+  max-width: var(--sqs-site-max-width, 1500px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Horizontal & vertical alignment */
+.horizontal-alignment--center .content { text-align: center; }
+.horizontal-alignment--left   .content { text-align: left; }
+.horizontal-alignment--right  .content { text-align: right; }
+
+.vertical-alignment--middle  .content-wrapper { display: flex; align-items: center; }
+.vertical-alignment--top     .content-wrapper { display: flex; align-items: flex-start; }
+.vertical-alignment--bottom  .content-wrapper { display: flex; align-items: flex-end; }
+
+/* Content width variants */
+.content-width--narrow  .content { max-width: 700px; }
+.content-width--wide    .content { max-width: 1500px; }
+.content-width--inset   .content { max-width: 1200px; }
+
+/* Section dividers */
+.section-border { position: absolute; top: 0; left: 0; right: 0; z-index: 2; pointer-events: none; }
+
+/* =============================================
+   8. FLUID ENGINE GRID
+   ============================================= */
+[data-fluid-engine="true"] {
+  display: contents;
+}
+
+/* Fluid engine grid containers (fe-* classes) inherit CSS grid set by inline <style> blocks */
+[class^="fe-"] {
+  --sqs-site-max-width: 1500px;
+  --sqs-site-gutter: 2vw;
+  --sqs-mobile-site-gutter: 6vw;
+}
+
+.fluid-engine {
+  display: grid;
+  position: relative;
+  width: 100%;
+}
+
+/* Cell base */
+[class*="fe-block-"] {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* =============================================
+   9. CONTENT BLOCKS
+   ============================================= */
+
+/* HTML / text blocks */
+.sqs-html-content {
+  width: 100%;
+  word-break: break-word;
+}
+
+.sqs-html-content h1,
+.sqs-html-content h2,
+.sqs-html-content h3,
+.sqs-html-content h4 {
+  margin-top: 1.5em;
+}
+.sqs-html-content h1:first-child,
+.sqs-html-content h2:first-child,
+.sqs-html-content h3:first-child,
+.sqs-html-content h4:first-child {
+  margin-top: 0;
+}
+
+/* Image blocks */
+.sqs-block-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.image-block-outer-wrapper,
+.image-block-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.image-block-outer-wrapper img,
+.sqs-block-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Image component */
+.image-inset {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* Button blocks */
+.sqs-block-button-element,
+.sqs-block-button-element--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75em 2em;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 100px;
+  background: var(--color-gold);
+  color: #0d0d0d;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.sqs-block-button-element:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.sqs-block-button-element--secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  border-radius: 0;
+}
+
+/* Video blocks */
+.sqs-block-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.sqs-block-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Horizontal rule */
+.sqs-block-horizontalrule hr {
+  border: none;
+  border-top: 1px solid var(--border-color, rgba(255,255,255,0.15));
+  margin: 2em 0;
+}
+
+/* =============================================
+   10. TYPOGRAPHY — SQUARESPACE TEXT COLOURS
+   ============================================= */
+.sqsrte-text-color--white  { color: #ffffff !important; }
+.sqsrte-text-color--black  { color: #0d0d0d !important; }
+.sqsrte-text-color--accent { color: var(--color-gold) !important; }
+
+/* Light-bold sections — force dark text on light backgrounds */
+[data-section-theme="light-bold"] h1,
+[data-section-theme="light-bold"] h2,
+[data-section-theme="light-bold"] h3,
+[data-section-theme="light-bold"] h4,
+[data-section-theme="light-bold"] p,
+[data-section-theme="light-bold"] li,
+[data-section-theme="light-bold"] a,
+.light-bold h1, .light-bold h2, .light-bold h3, .light-bold h4,
+.light-bold p, .light-bold li, .light-bold a {
+  color: #111111;
+}
+
+/* Bright sections — white text */
+[data-section-theme="bright"] h1,
+[data-section-theme="bright"] h2,
+[data-section-theme="bright"] h3,
+[data-section-theme="bright"] h4,
+[data-section-theme="bright"] p,
+[data-section-theme="bright"] li,
+[data-section-theme="bright"] a,
+.bright h1, .bright h2, .bright h3, .bright h4,
+.bright p, .bright li, .bright a {
+  color: #ffffff;
+}
+
+/* =============================================
+   11. FOOTER
+   ============================================= */
+#footer-sections, .footer-sections {
+  background: #080808;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 3rem 2vw;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.footer-sections a { color: inherit; opacity: 0.7; }
+.footer-sections a:hover { opacity: 1; }
+
+/* =============================================
+   12. SQUARESPACE 7.1 STRUCTURAL HELPERS
+   ============================================= */
+.clearfix::after { content: ''; display: table; clear: both; }
+
+.container--fluid {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Full-bleed sections span viewport width */
+.full-bleed-section {
+  width: 100vw;
+  margin-left: 0;
+}
+
+/* Background-width variants */
+.background-width--full-bleed .section-background { left: 0; right: 0; }
+.background-width--inset .section-background {
+  left: var(--sqs-site-gutter, 2vw);
+  right: var(--sqs-site-gutter, 2vw);
+}
+
+/* Squarespace badge (hide) */
+.sqs-badge-wrapper { display: none !important; }
+
+/* Social icons */
+.social-links-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links-inner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: background 0.2s ease;
+}
+
+.social-links-inner a:hover { background: rgba(255,255,255,0.1); }
+
+/* =============================================
+   13. UTILITY CLASSES
+   ============================================= */
+.hidden { display: none !important; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Squarespace-specific hides */
+.sqs-cart-quantity,
+.floating-cart,
+#floatingCart { display: none !important; }
+
+/* =============================================
+   14. SCROLL & ANIMATION PLACEHOLDER
+   ============================================= */
+/* Squarespace global animations (fade-in) — provide a static fallback
+   so content is always visible even without the JS animation engine */
+[data-animation-role] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* =============================================
+   15. RESPONSIVE
+   ============================================= */
+@media (max-width: 799px) {
+  .content-wrapper {
+    padding: 50px var(--sqs-mobile-site-gutter, 6vw);
+  }
+
+  h1 { font-size: clamp(1.8rem, 8vw, 3rem); }
+  h2 { font-size: clamp(1.4rem, 6vw, 2.2rem); }
+  h3 { font-size: clamp(1.2rem, 5vw, 1.8rem); }
+
+  .header-nav-list { gap: 0; }
+  .header-nav-item a { padding: 0.4rem 0.5rem; font-size: 0.7rem; }
+}
+
+@media (min-width: 1500px) {
+  .content-wrapper {
+    padding-left: calc((100vw - var(--sqs-site-max-width, 1500px)) / 2);
+    padding-right: calc((100vw - var(--sqs-site-max-width, 1500px)) / 2);
+  }
+}
